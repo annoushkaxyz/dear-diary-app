@@ -1,7 +1,7 @@
 import SwiftUI
 import UIKit
 
-/// A quiet, dark, photo-first look: SF Pro Medium in lowercase, like the posts themselves.
+/// A quiet, dark, photo-first look: TikTok Sans Medium in lowercase, the same font as the captions.
 enum Theme {
     static let background = Color(red: 0.055, green: 0.055, blue: 0.05)
     static let surface = Color.white.opacity(0.07)
@@ -14,8 +14,21 @@ enum Theme {
     /// Corner radius for photo cards.
     static let cardRadius: CGFloat = 20
 
+    /// TikTok Sans, like the captions on the photos.
     static func font(_ size: CGFloat, _ weight: Font.Weight = .medium) -> Font {
-        .system(size: size, weight: weight)
+        Font(CaptionFont.ctFont(size: size, weight: axisValue(weight)))
+    }
+
+    private static func axisValue(_ weight: Font.Weight) -> CGFloat {
+        switch weight {
+        case .ultraLight, .thin, .light: return 300
+        case .regular: return 400
+        case .semibold: return 600
+        case .bold: return 700
+        case .heavy: return 800
+        case .black: return 900
+        default: return 500
+        }
     }
 }
 

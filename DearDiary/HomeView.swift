@@ -23,7 +23,7 @@ private struct CoverCard: View {
                 // Same proportions as the real posts, scaled to the card.
                 GeometryReader { geo in
                     Text(caption)
-                        .font(.system(size: geo.size.width * 0.052, weight: .medium))
+                        .font(Font(CaptionFont.ctFont(size: geo.size.width * 0.052, weight: CaptionSpec.weight)))
                         .lineSpacing(geo.size.width * 0.012)
                         .foregroundStyle(.white)
                         .padding(.leading, geo.size.width * CaptionSpec.marginLeft)

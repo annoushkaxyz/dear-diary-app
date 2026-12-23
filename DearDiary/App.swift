@@ -8,6 +8,7 @@ struct DearDiaryApp: App {
         WindowGroup {
             RootView()
                 .environment(state)
+                .font(Theme.font(17, .regular)) // TikTok Sans for any text without its own font
                 .preferredColorScheme(.dark)
         }
     }

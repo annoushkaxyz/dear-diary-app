@@ -53,3 +53,5 @@ Apple's on-device model is small, so the work is split into steps it can handle:
 ## License
 
 MIT
+
+The app uses [TikTok Sans](https://github.com/tiktok/TikTokSans), bundled in `DearDiary/Fonts`, under the SIL Open Font License 1.1 (see `DearDiary/Fonts/TikTokSans-OFL.txt`).

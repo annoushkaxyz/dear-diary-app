@@ -52,7 +52,7 @@ struct SettingsView: View {
                     }
                     if let cityError {
                         Text(cityError)
-                            .font(.footnote)
+                            .font(Theme.font(13, .regular))
                             .foregroundStyle(Color(red: 1, green: 0.55, blue: 0.5))
                     }
                 }

@@ -13,20 +13,48 @@ enum CaptionSpec {
     static let topFirstBaseline: CGFloat = 597.0 / 2895
     static let bottomLastBaselineInset: CGFloat = 437.0 / 2895 // from the bottom edge
     static let maxLineWidth: CGFloat = 0.8633
-    static let weight: UIFont.Weight = .medium
+    /// Caption font weight on TikTok Sans' weight axis (500 = Medium).
+    static let weight: CGFloat = 500
 
-    /// SF Pro Medium, sized so a lowercase "l" is exactly `ascenderHeight` tall.
+    /// TikTok Sans Medium, sized so a lowercase "l" is exactly `ascenderHeight` tall.
     static func font(forWidth width: CGFloat) -> UIFont {
-        let probe = UIFont.systemFont(ofSize: 100, weight: weight)
-        let ctFont = probe as CTFont
+        let probe = CaptionFont.ctFont(size: 100, weight: weight)
         var character: UniChar = 108 // "l"
         var glyph: CGGlyph = 0
         var rect = CGRect.zero
-        if CTFontGetGlyphsForCharacters(ctFont, &character, &glyph, 1) {
-            CTFontGetBoundingRectsForGlyphs(ctFont, .horizontal, &glyph, &rect, 1)
+        if CTFontGetGlyphsForCharacters(probe, &character, &glyph, 1) {
+            CTFontGetBoundingRectsForGlyphs(probe, .horizontal, &glyph, &rect, 1)
         }
         let lHeightAt100 = rect.maxY > 0 ? rect.maxY : 73.5
-        return UIFont.systemFont(ofSize: width * ascenderHeight / lHeightAt100 * 100, weight: weight)
+        return CaptionFont.ctFont(size: width * ascenderHeight / lHeightAt100 * 100, weight: weight) as UIFont
+    }
+}
+
+/// TikTok Sans (SIL Open Font License 1.1, see Fonts/TikTokSans-OFL.txt), bundled with the app
+/// and read straight from the file, so it needs no Info.plist entry. Used for the captions and the
+/// whole interface. Falls back to SF Pro if the file is missing.
+enum CaptionFont {
+    private static let base: CTFontDescriptor? = {
+        guard let url = Bundle.main.url(forResource: "TikTokSans", withExtension: "ttf"),
+              let found = CTFontManagerCreateFontDescriptorsFromURL(url as CFURL) as? [CTFontDescriptor]
+        else { return nil }
+        return found.first
+    }()
+
+    /// `weight` is on the font's own axis: 400 regular, 500 medium, 600 semibold, 700 bold.
+    static func ctFont(size: CGFloat, weight: CGFloat) -> CTFont {
+        guard let base else {
+            return UIFont.systemFont(ofSize: size, weight: .medium) as CTFont
+        }
+        let wght = NSNumber(value: 0x7767_6874) // 'wght'
+        let opsz = NSNumber(value: 0x6F70_737A) // 'opsz': the font's small-size cut below 36 pt
+        let variation: [NSNumber: NSNumber] = [
+            wght: NSNumber(value: Double(weight)),
+            opsz: NSNumber(value: Double(min(max(size, 12), 36)))
+        ]
+        let attributes = [kCTFontVariationAttribute as String: variation] as CFDictionary
+        let descriptor = CTFontDescriptorCreateCopyWithAttributes(base, attributes)
+        return CTFontCreateWithFontDescriptor(descriptor, size, nil)
     }
 }
 
@@ -152,7 +180,7 @@ enum ImageStyler {
         return blend.outputImage?.cropped(to: extent) ?? image
     }
 
-    /// SF Pro Medium, pure white, left-aligned, placed top / middle / bottom like the originals.
+    /// TikTok Sans Medium, pure white, left-aligned, placed top / middle / bottom like the originals.
     static func drawCaption(_ text: String, position: TextPosition, in size: CGSize, context: CGContext, shade: Double = 0) {
         let width = size.width
         let height = size.height
