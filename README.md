@@ -6,6 +6,8 @@ It goes through your camera roll looking for the things you might walk past, sug
 
 Everything runs on the phone with Apple's free on-device model. No account, no API key, and your photos never leave the device.
 
+**[Try the beta on TestFlight](https://testflight.apple.com/join/9FzXCUre)**
+
 ![Start screen, choosing photos, the app looking at each photo, picking a caption, and editing](docs/screens.jpg)
 
 ## What it does
@@ -19,12 +21,21 @@ Everything runs on the phone with Apple's free on-device model. No account, no A
 - **Saves the finished entry** to your camera roll, in order, at 2160 × 2880.
 - **Keeps every draft** so you can come back to it.
 
-## Requirements
+## Install the beta
+
+1. Install [TestFlight](https://apps.apple.com/app/testflight/id899247664) on your iPhone.
+2. Open [testflight.apple.com/join/9FzXCUre](https://testflight.apple.com/join/9FzXCUre) on the iPhone and tap **Accept**, then **Install**.
+
+You'll need an iPhone that supports Apple Intelligence (iPhone 15 Pro or newer), on iOS 27, with Apple Intelligence turned on.
+
+## Build it yourself
+
+### Requirements
 
 - A Mac with Xcode 27
 - An iPhone that supports Apple Intelligence (iPhone 15 Pro or newer), on iOS 27, with Apple Intelligence turned on
 
-## Run it on your iPhone
+### Run it on your iPhone
 
 1. Download or clone this repository and open `DearDiary.xcodeproj` in Xcode.
 2. Select the DearDiary target, open **Signing & Capabilities**, choose your own team (a free Personal Team works) and change the bundle identifier from `com.example.deardiary` to something unique, like `com.yourname.deardiary`.
